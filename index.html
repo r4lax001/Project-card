@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Celestia — โหราศาสตร์และไพ่ทาโรต์</title>
+  <meta name="description" content="ค้นพบดวงชะตาของคุณด้วยโหราศาสตร์และไพ่ทาโรต์ ดูดวงรายวัน 12 ราศี ตรวจความเข้ากัน และจั่วไพ่ทาโรต์อาร์คาน่าใหญ่">
+  <meta name="keywords" content="โหราศาสตร์, ไพ่ทาโรต์, ดูดวง, ราศี, ดวงรายวัน, ความเข้ากัน, Celestia">
+  <meta property="og:title" content="Celestia — โหราศาสตร์และไพ่ทาโรต์">
+  <meta property="og:description" content="ค้นพบสิ่งที่จักรวาลมีไว้สำหรับคุณ ด้วยศาสตร์โหราศาสตร์และไพ่ทาโรต์อันทรงพลัง">
+  <meta property="og:type" content="website">
+  <meta name="theme-color" content="#050508">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✦</text></svg>">
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="celestia.css">
+</head>
+
+<body>
+  <canvas id="stars" aria-hidden="true"></canvas>
+  <button class="btt" id="btt" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="กลับด้านบน">↑</button>
+
+  <nav>
+    <div class="logo" onclick="showPage('home')">Cele<span>stia</span></div>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" id="nav-home" class="active">หน้าแรก</a></li>
+      <li><a onclick="showPage('zodiac')" id="nav-zodiac">ราศี</a></li>
+      <li><a onclick="showPage('tarot')" id="nav-tarot">ไพ่ทาโรต์</a></li>
+      <li><a onclick="showPage('horo')" id="nav-horo">ดวงรายวัน</a></li>
+    </ul>
+  </nav>
+
+  <!-- HOME -->
+  <div id="pg-home" class="page active">
+    <div class="hero">
+      <div class="hero-orn">✦ ✧ ✦</div>
+      <p class="hero-sub">ปัญญาโบราณ · แสงสว่างแห่งจักรวาล</p>
+      <h1>เส้นทางชีวิตของคุณ<br>ถูก<em>ส่องสว่าง</em>โดยดวงดาว</h1>
+      <p class="hero-desc">ค้นพบสิ่งที่จักรวาลมีไว้สำหรับคุณ ด้วยศาสตร์โหราศาสตร์และไพ่ทาโรต์อันทรงพลัง</p>
+      <button class="cta" onclick="showPage('tarot')"><span>✦ เริ่มต้นการทำนาย</span></button>
+      <div class="scroll-ind">
+        <div class="scroll-line"></div><span>เลื่อนลง</span>
+      </div>
+    </div>
+
+    <div class="sec">
+      <div class="about-grid">
+        <div>
+          <p class="sec-label">เกี่ยวกับโหราศาสตร์</p>
+          <h2 class="sec-title">จักรวาลพูด<br>ด้วย<em>ภาษาโบราณ</em></h2>
+          <div>
+            <p>มนุษยชาติมองขึ้นสู่ท้องฟ้าเพื่อหาแนวทางมานับพันปี โหราศาสตร์คือศิลปะอันศักดิ์สิทธิ์แห่งการอ่านรูปแบบท้องฟ้าเพื่อทำความเข้าใจจังหวะชีวิต</p>
+            <p style="margin-top:1rem;">ตำแหน่งดาวเคราะห์ ณ วันเกิดของคุณได้สร้างแผนที่จักรวาลที่ไม่ซ้ำใคร ซึ่งยังคงส่งอิทธิพลต่อการเดินทางชีวิตของคุณ</p>
+            <p style="margin-top:1rem;">ไม่ว่าคุณจะแสวงหาความชัดเจนด้านความรัก อาชีพ หรือการเติบโตทางจิตวิญญาณ ดวงดาวมีคำตอบให้เสมอ</p>
+          </div>
+        </div>
+        <div class="wheel-wrap">
+          <svg class="wheel-svg" viewBox="0 0 260 260" xmlns="http://www.w3.org/2000/svg">
+            <circle cx="130" cy="130" r="120" fill="none" stroke="rgba(201,168,76,0.12)" stroke-width="0.5" />
+            <circle cx="130" cy="130" r="90" fill="none" stroke="rgba(201,168,76,0.08)" stroke-width="0.5" />
+            <circle cx="130" cy="130" r="60" fill="none" stroke="rgba(201,168,76,0.06)" stroke-width="0.5" />
+            <circle cx="130" cy="130" r="32" fill="none" stroke="rgba(201,168,76,0.2)" stroke-width="0.8" />
+            <text x="130" y="137" text-anchor="middle" fill="#C9A84C" font-size="20" font-family="serif">☉</text>
+            <g id="wz"></g>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div style="padding:0 0 3rem;">
+      <div class="sec" style="padding-bottom:1rem;">
+        <p class="sec-label tc">สิบสองราศี</p>
+        <h2 class="sec-title tc">บุตรแห่ง<em>จักรราศี</em></h2>
+        <div class="divider"></div>
+      </div>
+      <div class="z-mini" id="zmini"></div>
+      <div style="text-align:center;margin-top:2rem;">
+        <button class="cta" onclick="showPage('zodiac')"><span>ดูทั้งหมด</span></button>
+      </div>
+    </div>
+
+    <div class="sec">
+      <p class="sec-label tc">บริการของเรา</p>
+      <h2 class="sec-title tc">การ<em>บริการ</em>แห่งฟากฟ้า</h2>
+      <div class="divider"></div>
+      <div class="srv-grid">
+        <div class="srv">
+          <div class="srv-icon">☽</div>
+          <div class="srv-title">ดวงรายวัน</div>
+          <p class="srv-desc">รับคำแนะนำจากจักรวาลที่ปรับให้เหมาะกับราศีของคุณทุกวัน นำทางชีวิตด้วยแสงแห่งดวงดาว</p>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">✦</div>
+          <div class="srv-title">ไพ่ทาโรต์</div>
+          <p class="srv-desc">จั่วไพ่จากอาร์คาน่าใหญ่และค้นพบพลังซ่อนเร้นที่หล่อหลอมอดีต ปัจจุบัน และอนาคตของคุณ</p>
+        </div>
+        <div class="srv">
+          <div class="srv-icon">⊕</div>
+          <div class="srv-title">ความเข้ากัน</div>
+          <p class="srv-desc">ค้นพบเคมีของจักรวาลระหว่างสองดวงวิญญาณ ทำความเข้าใจพลังท้องฟ้าที่ผูกพันหรือท้าทายความสัมพันธ์</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="sec">
+      <p class="sec-label tc">เสียงจากผู้ใช้</p>
+      <h2 class="sec-title tc">จากผู้ที่<em>มองหาดวงดาว</em></h2>
+      <div class="divider"></div>
+      <div class="testi-grid">
+        <div class="testi">
+          <p class="testi-text">"การทำนายไพ่ทาโรต์แม่นยำอย่างน่าอัศจรรย์ การกางไพ่สามใบอธิบายทางแยกในชีวิตการงานที่ฉันกำลังเผชิญอยู่พอดี"</p>
+          <p class="testi-author">— เสาวภา ก., ราศีพิจิก</p>
+        </div>
+        <div class="testi">
+          <p class="testi-text">"ดูดวงรายวันทุกเช้า ทำให้ฉันได้หยุดคิดและใช้ชีวิตอย่างมีสติมากขึ้น รู้สึกได้ถึงการเชื่อมโยงกับจักรวาล"</p>
+          <p class="testi-author">— มนัส ท., ราศีตุลย์</p>
+        </div>
+        <div class="testi">
+          <p class="testi-text">"การทำนายความเข้ากันช่วยให้เข้าใจความสัมพันธ์กับคนรักในระดับที่ลึกขึ้น เราต่างราศีกัน แต่จักรวาลบอกว่าเราส่งเสริมกัน"</p>
+          <p class="testi-author">— อิสริยา ม., ราศีกันย์</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p class="logo" style="font-family:'Cinzel',serif;font-size:1.1rem;color:var(--gold);margin-bottom:0.6rem;display:block;">Celestia</p>
+      <p>✦ ปัญญาโบราณสำหรับจิตวิญญาณยุคใหม่ ✦</p>
+      <p style="margin-top:0.4rem;font-size:0.75rem;">© 2568 Celestia — สงวนลิขสิทธิ์</p>
+    </footer>
+  </div>
+
+  <!-- ZODIAC PAGE -->
+  <div id="pg-zodiac" class="page">
+    <div class="page-hero">
+      <p class="sec-label">สิบสองราศี</p>
+      <h1 class="sec-title">ราศีแห่ง<em>ท้องฟ้า</em></h1>
+      <div class="divider"></div>
+      <p style="color:var(--text-dim);max-width:480px;margin:0 auto;line-height:1.9;font-size:0.95rem;">กดที่ราศีของคุณเพื่อค้นพบโปรไฟล์จักรวาล ลักษณะนิสัย และคำทำนายประจำวัน</p>
+    </div>
+    <div class="z-full-grid" id="zfull"></div>
+  </div>
+
+  <!-- ZODIAC MODAL -->
+  <div class="modal-ov" id="zmodal">
+    <div class="modal">
+      <button class="modal-x" onclick="closeModal()">✕</button>
+      <div class="msym" id="msym"></div>
+      <div class="mname" id="mname"></div>
+      <div class="mdates" id="mdates"></div>
+      <div class="divider" style="margin:1.2rem auto;"></div>
+      <div class="msec"><h4>คำทำนายวันนี้</h4><p id="mreading"></p></div>
+      <div class="msec"><h4>ลักษณะเด่น</h4><div class="trait-wrap" id="mtraits"></div></div>
+      <div class="msec"><h4>ธาตุ · ดาวประจำราศี</h4><p id="melement" style="color:var(--gold-dim);font-size:0.9rem;"></p></div>
+    </div>
+  </div>
+
+  <!-- TAROT MODAL -->
+  <div class="modal-ov" id="tmodal">
+    <div class="modal">
+      <button class="modal-x" onclick="closeTarotModal()">✕</button>
+      <div class="msym" id="tmsym" style="font-size:4.5rem;margin-bottom:0.5rem;text-shadow:0 0 30px rgba(201,168,76,0.3);"></div>
+      <div class="mname" id="tmname"></div>
+      <div class="mdates" id="tmnum" style="letter-spacing:0.2em;"></div>
+      <div class="divider" style="margin:1.2rem auto;"></div>
+      <div class="msec" style="text-align:center;">
+        <h4>ความหมายของไพ่</h4>
+        <p id="tmmeaning" style="font-size:1.15rem;color:var(--gold-light);line-height:2;"></p>
+      </div>
+      <div class="msec" style="text-align:center;margin-top:2.5rem;">
+        <p style="font-size:0.9rem;color:var(--text-dim);line-height:1.9;">พลังงานของไพ่ใบนี้สะท้อนมุมมองที่อยู่ในจิตใต้สำนึกของคุณ จงเปิดใจรับพิจารณาและใช้สัญชาตญาณในการนำทาง</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- TAROT PAGE -->
+  <div id="pg-tarot" class="page">
+    <div class="tarot-hero">
+      <p class="sec-label">อาร์คาน่าใหญ่</p>
+      <h1 class="sec-title">ค้นพบ<em>เส้นทางลึกลับ</em></h1>
+      <div class="divider"></div>
+      <p style="color:var(--text-dim);max-width:500px;margin:0 auto 2rem;line-height:1.9;font-size:0.95rem;">สงบจิตใจและตั้งคำถามในใจ เมื่อพร้อมแล้ว จั่วไพ่สิบใบเพื่อส่องแสงบนเส้นทางของคุณ</p>
+      <div class="draw-area">
+        <button class="draw-btn" onclick="drawCards()"><span>✦ จั่วไพ่</span></button>
+        <button class="reset-btn" onclick="resetCards()">รีเซ็ต</button>
+        <button class="reset-btn" onclick="showPage('tarot-hist')" style="border-color:var(--gold-dim);color:var(--gold-dim);">☽ ประวัติ</button>
+      </div>
+    </div>
+    <div class="cards-row" id="cards-row">
+      <!-- Card slots generated inline for accessibility; JS fills front content -->
+      <div class="card-slot" id="cs0" onclick="flipCard(0)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs1" onclick="flipCard(1)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs2" onclick="flipCard(2)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs3" onclick="flipCard(3)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs4" onclick="flipCard(4)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs5" onclick="flipCard(5)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs6" onclick="flipCard(6)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs7" onclick="flipCard(7)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs8" onclick="flipCard(8)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+      <div class="card-slot" id="cs9" onclick="flipCard(9)"><div class="card-inner"><div class="card-back"><div class="back-pat"><div class="back-moon">☽</div></div></div><div class="card-front"><div class="card-art"></div><div class="card-info"><div class="card-name">จั่วไพ่เพื่อเปิดเผย</div><div class="card-meaning">ตั้งจิตและถามคำถามในใจ</div></div></div></div></div>
+    </div>
+    <p class="tap-hint" id="tap-hint" style="display:none;">✦ กดที่ไพ่เพื่อพลิก และกดซ้ำเพื่ออ่านอย่างละเอียด</p>
+  </div>
+
+  <!-- TAROT HISTORY PAGE -->
+  <div id="pg-tarot-hist" class="page">
+    <div class="tarot-hero">
+      <p class="sec-label">บันทึกของจักรวาล</p>
+      <h1 class="sec-title">ประวัติ<em>การดูดวง</em></h1>
+      <div class="divider"></div>
+      <p style="color:var(--text-dim);max-width:440px;margin:0 auto 1.5rem;line-height:1.9;font-size:0.95rem;">บันทึกไพ่ที่จักรวาลส่งมาให้คุณในแต่ละครั้ง</p>
+      <div style="display:flex;gap:1rem;justify-content:center;margin-bottom:2rem;flex-wrap:wrap;">
+        <button class="draw-btn" onclick="showPage('tarot')"><span>← กลับ</span></button>
+        <button class="reset-btn" onclick="clearHistory()">ลบประวัติ</button>
+      </div>
+    </div>
+    <div class="hist-panel">
+      <div class="hist-title">✦ ไพ่ที่เคยจั่ว ✦</div>
+      <div class="hist-list" id="hist-list"></div>
+    </div>
+  </div>
+
+  <!-- HOROSCOPE PAGE -->
+  <div id="pg-horo" class="page">
+    <div class="horo-hero">
+      <p class="sec-label">ดวงรายวัน</p>
+      <h1 class="sec-title">ดวงดาวบอก<br>อะไรกับคุณ<em>วันนี้</em></h1>
+      <div class="divider"></div>
+      <p style="color:var(--text-dim);max-width:460px;margin:0 auto;line-height:1.9;font-size:0.95rem;">เลือกราศีของคุณเพื่อรับคำแนะนำจากท้องฟ้าประจำวัน</p>
+      <div class="sign-sel" id="sign-sel"></div>
+    </div>
+    <div class="horo-display">
+      <div class="horo-card" id="horo-card"></div>
+    </div>
+    <div class="compat-wrap">
+      <div class="divider"></div>
+      <div class="compat-hd">
+        <p class="sec-label" style="text-align:center;">ตรวจดวงคู่</p>
+        <h3 style="font-family:'Cormorant Garamond',serif;font-size:2rem;font-weight:300;text-align:center;margin-bottom:0.5rem;">ความ<em>เข้ากัน</em>ของราศี</h3>
+      </div>
+      <div class="compat-row">
+        <select class="compat-sel" id="ca"></select>
+        <div class="compat-vs">✦</div>
+        <select class="compat-sel" id="cb"></select>
+      </div>
+      <button class="compat-go" onclick="checkCompat()">เปิดเผยความเข้ากัน</button>
+      <div class="compat-res" id="compat-res"></div>
+    </div>
+  </div>
+
+  <div class="notif" id="notif"></div>
+
+  <script src="celestia.js"></script>
+</body>
+
+</html>
